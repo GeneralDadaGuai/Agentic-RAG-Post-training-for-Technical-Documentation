@@ -1,0 +1,44 @@
+# Local credentials and environments
+.env
+.env.*
+.env.search*
+!.env.example
+.venv/
+venv/
+
+# Python, packaging and tests
+__pycache__/
+*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Corpora, run state, indexes and checkpoints
+models/
+outputs/
+data/
+artifacts/
+logs/
+*.log
+.cache/
+cache/
+checkpoints/
+wandb/
+runs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.faiss
+*.zip
+*.npy
+*.npz
+.DS_Store

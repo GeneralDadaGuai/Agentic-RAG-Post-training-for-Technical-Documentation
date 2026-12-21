@@ -1,0 +1,5 @@
+{"id":"demo-alpha","path":"examples/pipeline/documents.jsonl","document_id":"alpha","group":"alpha","product":"FictionalKit","version":"v2","source_type":"synthetic_fixture"}
+{"id":"demo-beta","path":"examples/pipeline/documents.jsonl","document_id":"beta","group":"beta","product":"FictionalKit","version":"v2","source_type":"synthetic_fixture"}
+{"id":"demo-gamma","path":"examples/pipeline/documents.jsonl","document_id":"gamma","group":"gamma","product":"FictionalKit","version":"v2","source_type":"synthetic_fixture"}
+{"id":"demo-delta","path":"examples/pipeline/documents.jsonl","document_id":"delta","group":"delta","product":"FictionalKit","version":"v2","source_type":"synthetic_fixture"}
+{"id":"demo-epsilon","path":"examples/pipeline/documents.jsonl","document_id":"epsilon","group":"epsilon","product":"FictionalKit","version":"v2","source_type":"synthetic_fixture"}

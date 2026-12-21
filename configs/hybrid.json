@@ -1,0 +1,8 @@
+{
+  "extends": "base.json",
+  "retrieval": {
+    "mode": "hybrid",
+    "reranker_model": "BAAI/bge-reranker-base",
+    "device": "cpu"
+  }
+}

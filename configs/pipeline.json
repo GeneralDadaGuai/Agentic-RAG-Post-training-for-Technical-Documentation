@@ -1,0 +1,25 @@
+{
+  "run_dir": "data/pipeline/techdocs-v1",
+  "sources": "examples/pipeline/sources.jsonl",
+  "runtime_config": "configs/base.json",
+  "seed": 42,
+  "max_chars": 1000,
+  "retrieval_token_budget": 4096,
+  "min_document_chars": 40,
+  "near_duplicate_threshold": 0.9,
+  "qa_per_group": 4,
+  "qa_context_chars": 18000,
+  "max_api_calls_per_command": 20,
+  "teacher_max_tokens": 2500,
+  "teacher_temperature": 0.2,
+  "max_tool_rounds": 3,
+  "request_timeout_seconds": 30,
+  "request_interval_seconds": 1,
+  "max_download_bytes": 3000000,
+  "allowed_domains": ["huggingface.co", "pytorch.org", "docs.vllm.ai"],
+  "discovery": {
+    "provider": "brave",
+    "max_results_per_query": 5,
+    "queries": []
+  }
+}

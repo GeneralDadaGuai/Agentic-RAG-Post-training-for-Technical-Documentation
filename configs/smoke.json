@@ -1,0 +1,8 @@
+{
+  "extends": "base.json",
+  "model": "Qwen/Qwen3-0.6B",
+  "retrieval": {"top_k": 2, "token_budget": 500},
+  "agent": {"max_rounds": 2, "max_new_tokens": 192, "max_context_tokens": 4096},
+  "sft": {"num_train_epochs": 1, "max_steps": 2, "max_length": 4096, "save_steps": 2},
+  "grpo": {"max_steps": 2, "max_completion_length": 2048, "max_tool_calling_iterations": 2, "save_steps": 2}
+}

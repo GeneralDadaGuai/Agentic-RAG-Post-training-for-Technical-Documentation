@@ -1,0 +1,89 @@
+{
+  "runtime": {
+    "schema": "adaptive-techdocs-runtime-v2",
+    "model": "models/Qwen3-8B",
+    "index_dir": "outputs/adaptive-sft-pilot-v1/index-train",
+    "purpose": "fresh source-grouped recollection",
+    "retrieval": {
+      "mode": "sparse",
+      "embedding_model": null,
+      "reranker_model": null,
+      "device": "cpu",
+      "candidate_k": 24,
+      "top_k": 2,
+      "rrf_k": 60,
+      "selector": "coverage",
+      "token_budget": 1200,
+      "coverage_weight": 0.35,
+      "redundancy_weight": 0.25
+    },
+    "web": {
+      "search_provider": "deepseek",
+      "read_provider": "direct",
+      "max_query_chars": 128,
+      "allowed_domains": [
+        "hugging-face.cn",
+        "sbert.net.cn",
+        "vllm.hyper.ai",
+        "docs.sglang.com.cn",
+        "mcp-docs.cn"
+      ],
+      "max_requests": 4,
+      "max_results": 4,
+      "max_redirects": 2,
+      "timeout_seconds": 20,
+      "max_download_bytes": 1500000,
+      "max_text_chars": 6000,
+      "max_text_tokens": 1600,
+      "allow_question_urls": true,
+      "text_normalization": "prose_nbsp_v1"
+    },
+    "generation": {
+      "max_tool_calls": 8,
+      "max_new_tokens": 1200,
+      "max_context_tokens": 8192,
+      "max_tasks": 32,
+      "seed": 20261123,
+      "automatic_retries": 0
+    },
+    "training_enabled": false,
+    "semantic_scoring_enabled": false,
+    "protocol_version": "v2",
+    "local_tool_catalog": "indexed_products_v1"
+  },
+  "teacher": {
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com/v1",
+    "max_output_tokens": 1600,
+    "timeout_seconds": 90,
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "project_splits": {
+    "hf-transformers": "train",
+    "hf-datasets": "train",
+    "hf-accelerate": "train",
+    "hf-hub": "train",
+    "sentence-transformers": "dev",
+    "vllm": "train",
+    "sglang": "train",
+    "mcp": "test"
+  },
+  "questions_per_project": 3,
+  "budget_cny_upper": 15,
+  "training_eligible": false,
+  "split_policy": "Whole projects isolated as conservative source families; cross-project semantic overlap must be audited before release.",
+  "pipeline_revision": "bounded-source-previews-and-page-keyword-location-v2",
+  "tool_limits": {
+    "maximum_effective_calls": 6,
+    "local_searches": 2,
+    "cumulative_response_tokens": 4400,
+    "actor_context_tokens": 8192
+  }
+}

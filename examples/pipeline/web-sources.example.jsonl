@@ -1,0 +1,3 @@
+{"id":"transformers-models","url":"https://huggingface.co/docs/transformers/main_classes/model","group":"transformers-model-loading","product":"transformers","version":"","source_type":"official_docs"}
+{"id":"transformers-generation","url":"https://huggingface.co/docs/transformers/main_classes/text_generation","group":"transformers-generation","product":"transformers","version":"","source_type":"official_docs"}
+{"id":"transformers-tokenizer","url":"https://huggingface.co/docs/transformers/main_classes/tokenizer","group":"transformers-tokenization","product":"transformers","version":"","source_type":"official_docs"}

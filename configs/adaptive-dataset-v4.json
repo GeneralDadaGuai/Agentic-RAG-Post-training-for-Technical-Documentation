@@ -1,0 +1,82 @@
+{
+  "schema": "adaptive-dataset-v4",
+  "seed": 2026112504,
+  "runtime": "configs/adaptive-dataset-v4-runtime.json",
+  "source_plan": "outputs/adaptive-main-build-v1/source_plan.json",
+  "web_sources": "outputs/adaptive-main-build-v1/sources/acquired_sources.jsonl",
+  "legacy_candidates": "outputs/adaptive-main-build-v1/screened-staging-v1/screened_candidates.jsonl",
+  "indices": {
+    "train": "outputs/adaptive-sft-pilot-v1/index-train",
+    "dev": "outputs/adaptive-main-build-v1/evaluation/index-dev",
+    "test": "outputs/adaptive-main-build-v1/evaluation/index-test"
+  },
+  "mix": {
+    "direct": 10,
+    "clarification": 8,
+    "local": 24,
+    "web_discovery": 24,
+    "web_given_url": 8,
+    "combined": 12,
+    "insufficient_evidence": 14
+  },
+  "pilot_per_bucket": {
+    "train": 2,
+    "dev": 1,
+    "test": 1
+  },
+  "budget": {
+    "teacher": 252,
+    "web": 84
+  },
+  "teacher": {
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com/v1",
+    "max_output_tokens": 1600,
+    "timeout_seconds": 90,
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "automatic_training": false,
+  "automatic_retries": 0,
+  "main_train_size": "not_yet_fixed",
+  "holdout_targets": {
+    "dev": 40,
+    "test": 80
+  },
+  "notes": "Repaired bounded 28-task pilot. Historical test sources used for development are diagnostic_test, not a new blind benchmark. Independent review and semantic dedup required before training.",
+  "combined_pairs": {
+    "train": [
+      {
+        "source_ids": [
+          "local:c6-sentence-transformers-0393a6a02b7b:000",
+          "web:source-f0bce6e6d5bf6495b8e4"
+        ],
+        "dependency": "Design one retrieve-then-rerank flow: use the local Cross-Encoder vs Bi-Encoder distinction and the hosted reranking API input/output contract to decide where hosted reranking fits. Do not assume hosted service is the same model."
+      }
+    ],
+    "dev": [
+      {
+        "source_ids": [
+          "local:eval-local-87a6c4918275ce732f02",
+          "web:source-7c870061db77d01dd003"
+        ],
+        "dependency": "Choose a text-embedding-v3 deployment/access region subject to a concrete data residency requirement, using both region deployment semantics and model-specific availability."
+      }
+    ],
+    "test": [
+      {
+        "source_ids": [
+          "local:eval-local-556b71168f62614b6fad",
+          "web:source-39ad0ed47cff7ad19672"
+        ],
+        "dependency": "Decide the supported next step when an enabled MCP service cannot be invoked: distinguish lifecycle activation from troubleshooting requirements using the FAQ. Only ask if both sources support a genuine decision."
+      }
+    ]
+  }
+}

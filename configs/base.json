@@ -1,0 +1,50 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "seed": 42,
+  "index_dir": "artifacts/index",
+  "retrieval": {
+    "mode": "sparse",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "reranker_model": null,
+    "device": "cpu",
+    "candidate_k": 24,
+    "top_k": 4,
+    "rrf_k": 60,
+    "selector": "coverage",
+    "token_budget": 1100,
+    "coverage_weight": 0.35,
+    "redundancy_weight": 0.25
+  },
+  "agent": {"max_rounds": 3, "max_new_tokens": 512, "max_context_tokens": 8192},
+  "reward": {
+    "variant": "evidence_gated",
+    "evidence_weight": 0.3,
+    "call_cost": 0.03,
+    "repeat_cost": 0.05,
+    "qualification_threshold": 0.99
+  },
+  "lora": {"r": 16, "lora_alpha": 32, "lora_dropout": 0.0, "target_modules": "all-linear"},
+  "sft": {
+    "num_train_epochs": 2,
+    "learning_rate": 0.0001,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "max_length": 8192,
+    "logging_steps": 5,
+    "save_steps": 50
+  },
+  "grpo": {
+    "max_steps": 100,
+    "learning_rate": 0.000005,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "steps_per_generation": 4,
+    "num_generations": 4,
+    "max_completion_length": 4096,
+    "max_tool_calling_iterations": 3,
+    "temperature": 0.8,
+    "beta": 0.02,
+    "logging_steps": 1,
+    "save_steps": 25
+  }
+}

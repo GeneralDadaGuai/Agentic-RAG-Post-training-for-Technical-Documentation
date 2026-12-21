@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-rag-techdocs"
+version = "0.1.0"
+description = "Evidence-aware technical-document agents: retrieval, SFT, GRPO and evaluation"
+requires-python = ">=3.11,<3.14"
+dependencies = ["numpy>=1.26,<3", "rank-bm25==0.2.2"]
+
+[project.optional-dependencies]
+train = [
+  "torch>=2.6,<2.11", "transformers==5.2.0", "trl==0.29.0",
+  "peft==0.18.1", "accelerate==1.12.0", "datasets==4.5.0",
+  "jmespath==1.0.1", "sentencepiece>=0.2,<0.3",
+]
+retrieval = ["sentence-transformers==5.2.3", "faiss-cpu>=1.9,<2"]
+teacher = ["openai>=1.60,<3"]
+pipeline = ["openai>=1.60,<3", "beautifulsoup4>=4.12,<5"]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[project.scripts]
+techrag = "techrag.cli:main"
+techrag-data = "techrag.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
